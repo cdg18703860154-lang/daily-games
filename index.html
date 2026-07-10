@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A daily edition of the web's best daily games — words, maps, movies, and logic — all in one place.">
+  <title>The Daily Sparks — Puzzles &amp; Games</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#128240;</text></svg>">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="paper">
+
+    <!-- ======================= MASTHEAD ======================= -->
+    <header class="masthead">
+      <div class="masthead-topline">
+        <span id="edition-tag">Morning Edition</span>
+        <span class="topline-center">Free of charge, forever</span>
+        <button id="theme-toggle" class="plain-btn" title="Switch edition (light/dark)">◐</button>
+      </div>
+      <h1 class="masthead-title">The Daily Sparks</h1>
+      <p class="masthead-motto">All the Games Fit to Play</p>
+      <div class="dateline">
+        <span id="dateline-date">…</span>
+        <span class="dateline-sep">·</span>
+        <span id="dateline-vol">Vol. I</span>
+      </div>
+    </header>
+
+    <!-- ======================= ROTATION ======================= -->
+    <section class="rotation" id="rotation-section" hidden>
+      <div class="section-head">
+        <h2>My Daily Rotation</h2>
+        <p class="section-motto" id="rotation-progress"></p>
+      </div>
+      <div class="rotation-bar" id="rotation-bar">
+        <button class="play-paper-btn" id="play-paper-btn">▶ Play today’s paper</button>
+        <div class="now-playing" id="now-playing" hidden>
+          <span class="np-label">Now playing:</span>
+          <strong id="np-name"></strong>
+          <button class="stamp-btn" id="np-done">✓ Done — next</button>
+          <button class="plain-btn subtle" id="np-skip">skip</button>
+          <button class="plain-btn subtle" id="np-stop">stop</button>
+        </div>
+        <p class="edition-complete" id="edition-complete" hidden>❦ &nbsp;Edition complete. See you tomorrow.&nbsp; ❦</p>
+      </div>
+      <div class="card-grid" id="rotation-grid"></div>
+    </section>
+
+    <p class="rotation-hint" id="rotation-hint">
+      ★ Star the games your family plays every day and they’ll gather here, at the top of the front page.
+    </p>
+
+    <!-- ======================= SECTIONS ======================= -->
+    <main id="sections"></main>
+
+    <!-- ======================= FOOTER ======================= -->
+    <footer class="colophon">
+      <div class="rule-double"></div>
+      <p>
+        Set in the public interest. Games belong to their makers.
+        Hungry for more? Browse the classifieds at
+        <span id="more-links"></span>.
+      </p>
+      <p class="colophon-actions">
+        <button class="plain-btn subtle" id="open-settings">Manage hidden games &amp; settings</button>
+      </p>
+    </footer>
+
+  </div><!-- /paper -->
+
+  <!-- ======================= IFRAME PLAYER ======================= -->
+  <div class="player-overlay" id="player" hidden>
+    <div class="player-chrome">
+      <strong class="player-title" id="player-title"></strong>
+      <span class="player-actions">
+        <a href="#" target="_blank" rel="noopener" id="player-newtab">Open in new tab ↗</a>
+        <button class="plain-btn" id="player-close" title="Close (Esc)">✕ Close</button>
+      </span>
+    </div>
+    <div class="player-body">
+      <p class="player-loading" id="player-loading">Setting the type…</p>
+      <iframe id="player-frame" title="Game"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox"
+        allow="fullscreen"></iframe>
+    </div>
+  </div>
+
+  <!-- ======================= SETTINGS DRAWER ======================= -->
+  <div class="drawer-overlay" id="drawer-overlay" hidden>
+    <aside class="drawer" id="drawer">
+      <div class="drawer-head">
+        <h2>Back Office</h2>
+        <button class="plain-btn" id="drawer-close" title="Close">✕</button>
+      </div>
+      <h3>Hidden games</h3>
+      <p class="drawer-note" id="hidden-empty">Nothing hidden. Hover a card and press ✕ to tuck a game away.</p>
+      <ul class="hidden-list" id="hidden-list"></ul>
+      <div class="rule-single"></div>
+      <h3>Housekeeping</h3>
+      <button class="plain-btn subtle" id="reset-played">Clear today’s played marks</button><br>
+      <button class="plain-btn subtle danger" id="reset-all">Reset everything (stars, hidden, all of it)</button>
+      <p class="drawer-note">Preferences live only in this browser — nothing is sent anywhere.</p>
+    </aside>
+  </div>
+
+  <script src="games.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
