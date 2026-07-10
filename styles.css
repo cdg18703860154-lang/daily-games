@@ -344,6 +344,69 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
   max-width: 34rem;
 }
 
+/* ============================ DISCOVERY ============================ */
+
+.discovery { margin: 2rem auto 0; max-width: 34rem; }
+
+.discovery-box {
+  border: 1px solid var(--rule-strong);
+  outline: 1px solid var(--rule-strong);
+  outline-offset: 3px;
+  background: var(--paper-raised);
+  text-align: center;
+  padding: 1rem 1.2rem 1.1rem;
+}
+
+.discovery-kicker {
+  font-variant: small-caps;
+  text-transform: lowercase;
+  letter-spacing: 0.24em;
+  font-size: 0.78rem;
+  color: var(--accent);
+}
+.discovery-kicker::before { content: "❧ "; }
+.discovery-kicker::after { content: " ☙"; }
+
+.discovery-name {
+  font-family: var(--serif-display);
+  font-size: 1.6rem;
+  margin-top: 0.3rem;
+}
+
+.discovery-tagline { font-style: italic; color: var(--ink-soft); margin-top: 0.1rem; }
+
+.discovery-desk {
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 0.25rem;
+}
+
+.discovery-actions {
+  margin-top: 0.7rem;
+  display: flex;
+  gap: 0.9rem;
+  justify-content: center;
+  align-items: baseline;
+  flex-wrap: wrap;
+}
+
+/* ============================ SYNC ============================ */
+
+.sync-box {
+  width: 100%;
+  margin: 0.45rem 0;
+  font-family: ui-monospace, Consolas, monospace;
+  font-size: 0.75rem;
+  background: var(--paper-raised);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  border-radius: 2px;
+  padding: 0.4rem;
+  resize: vertical;
+}
+
 /* ============================ FOOTER ============================ */
 
 .colophon {

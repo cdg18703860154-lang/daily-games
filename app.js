@@ -317,6 +317,7 @@
     renderRotation();
     renderSections();
     renderDrawer();
+    renderDiscovery();
   }
 
   /* ---------------- drawer ---------------- */
@@ -341,6 +342,88 @@
     location.reload();
   });
 
+  /* ---------------- today's discovery ---------------- */
+  /* Deterministic from the date so the whole family sees the same pick. */
+
+  function renderDiscovery() {
+    const section = document.getElementById("discovery");
+    if (state.discoDismissed === todayISO()) { section.hidden = true; return; }
+    const pool = GAMES.slice().sort((a, b) => a.id.localeCompare(b.id));
+    const dayNum = Math.floor(Date.now() / 86400000);
+    const game = pool[dayNum % pool.length];
+    const cat = CATEGORIES.find((c) => c.key === game.category);
+
+    document.getElementById("disc-name").textContent = game.name;
+    document.getElementById("disc-tagline").textContent = game.tagline;
+    document.getElementById("disc-desk").textContent = "From the " + cat.title + " desk";
+    const starBtn = document.getElementById("disc-star");
+    starBtn.textContent = isFav(game.id) ? "★ in your rotation" : "☆ add to rotation";
+    section.hidden = false;
+
+    document.getElementById("disc-play").onclick = () => openGame(game);
+    starBtn.onclick = () => { if (!isFav(game.id)) toggle(state.favorites, game.id); renderAll(); };
+    document.getElementById("disc-dismiss").onclick = () => {
+      state.discoDismissed = todayISO();
+      save();
+      renderAll();
+    };
+  }
+
+  /* ---------------- family sync codes ---------------- */
+  /* A sync code is "DS1." + base64url JSON of {f: favorites, h: hidden}. */
+
+  function exportCode() {
+    const payload = JSON.stringify({ f: state.favorites, h: state.hidden });
+    return "DS1." + btoa(payload).replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+  }
+
+  function importCode(code) {
+    code = (code || "").trim();
+    if (!code.startsWith("DS1.")) throw new Error("That doesn't look like a sync code.");
+    const b64 = code.slice(4).replace(/-/g, "+").replace(/_/g, "/");
+    const payload = JSON.parse(atob(b64));
+    if (!Array.isArray(payload.f) || !Array.isArray(payload.h)) throw new Error("Malformed code.");
+    // merge, so importing adds to (never wipes) this device's preferences
+    let added = 0;
+    for (const id of payload.f) if (byId[id] && !state.favorites.includes(id)) { state.favorites.push(id); added++; }
+    for (const id of payload.h) if (byId[id] && !state.hidden.includes(id)) { state.hidden.push(id); added++; }
+    save();
+    return added;
+  }
+
+  const syncStatus = document.getElementById("sync-status");
+
+  document.getElementById("sync-export").addEventListener("click", () => {
+    const code = exportCode();
+    document.getElementById("sync-code").value = code;
+    const link = location.origin + location.pathname + "#sync=" + code;
+    const copyText = navigator.clipboard ? navigator.clipboard.writeText(link) : Promise.reject();
+    copyText.then(
+      () => { syncStatus.textContent = "Copied as a link — text it to the family. Pasting the code above also works."; },
+      () => { syncStatus.textContent = "Couldn't reach the clipboard — copy the code above by hand."; }
+    );
+  });
+
+  document.getElementById("sync-import").addEventListener("click", () => {
+    try {
+      const added = importCode(document.getElementById("sync-code").value);
+      syncStatus.textContent = added
+        ? "Imported — " + added + " preference" + (added === 1 ? "" : "s") + " added."
+        : "Imported — nothing new to add.";
+      renderAll();
+    } catch (e) {
+      syncStatus.textContent = e.message;
+    }
+  });
+
+  function importFromURL() {
+    const m = location.hash.match(/#sync=([A-Za-z0-9._-]+)/);
+    if (!m) return;
+    history.replaceState(null, "", location.pathname + location.search);
+    if (!confirm("This link carries family game preferences (stars and hidden games). Add them to this device?")) return;
+    try { importCode(m[1]); } catch (e) { /* bad code in URL — ignore */ }
+  }
+
   /* ---------------- footer ---------------- */
 
   function renderMoreLinks() {
@@ -362,5 +445,10 @@
   window.matchMedia("(prefers-color-scheme: dark)").addEventListener("change", applyTheme);
   renderDateline();
   renderMoreLinks();
+  importFromURL();
   renderAll();
+
+  if ("serviceWorker" in navigator && location.protocol === "https:") {
+    navigator.serviceWorker.register("sw.js");
+  }
 })();

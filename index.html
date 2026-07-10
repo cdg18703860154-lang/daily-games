@@ -6,6 +6,10 @@
   <meta name="description" content="A daily edition of the web's best daily games — words, maps, movies, and logic — all in one place.">
   <title>The Daily Sparks — Puzzles &amp; Games</title>
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='0.9em' font-size='90'>&#128240;</text></svg>">
+  <link rel="manifest" href="manifest.webmanifest">
+  <meta name="theme-color" content="#f6f1e5" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#211d17" media="(prefers-color-scheme: dark)">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -52,6 +56,21 @@
       ★ Star the games your family plays every day and they’ll gather here, at the top of the front page.
     </p>
 
+    <!-- ======================= TODAY'S DISCOVERY ======================= -->
+    <section class="discovery" id="discovery" hidden>
+      <div class="discovery-box">
+        <p class="discovery-kicker">Today’s Discovery</p>
+        <h3 class="discovery-name" id="disc-name"></h3>
+        <p class="discovery-tagline" id="disc-tagline"></p>
+        <p class="discovery-desk" id="disc-desk"></p>
+        <p class="discovery-actions">
+          <button class="stamp-btn" id="disc-play">Give it a try ↗</button>
+          <button class="plain-btn subtle" id="disc-star">☆ add to rotation</button>
+          <button class="plain-btn subtle" id="disc-dismiss">not today</button>
+        </p>
+      </div>
+    </section>
+
     <!-- ======================= SECTIONS ======================= -->
     <main id="sections"></main>
 
@@ -97,6 +116,14 @@
       <h3>Hidden games</h3>
       <p class="drawer-note" id="hidden-empty">Nothing hidden. Hover a card and press ✕ to tuck a game away.</p>
       <ul class="hidden-list" id="hidden-list"></ul>
+      <div class="rule-single"></div>
+      <h3>Family sync</h3>
+      <p class="drawer-note">Stars and hidden games live per-browser. To carry them to another device, copy a sync code here and paste it there.</p>
+      <button class="plain-btn subtle" id="sync-export">Copy my sync code</button>
+      <textarea class="sync-box" id="sync-code" rows="3" spellcheck="false"
+        placeholder="…or paste a code from another device here"></textarea>
+      <button class="plain-btn subtle" id="sync-import">Import pasted code</button>
+      <p class="drawer-note" id="sync-status"></p>
       <div class="rule-single"></div>
       <h3>Housekeeping</h3>
       <button class="plain-btn subtle" id="reset-played">Clear today’s played marks</button><br>

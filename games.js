@@ -87,7 +87,7 @@ const GAMES = [
   /* ---------------- STAGE & SCREEN ---------------- */
   { id: "framed", name: "Framed", url: "https://framed.wtf/",
     tagline: "Name the movie from six stills, revealed one at a time.", category: "screen", embed: true },
-  { id: "thrice", name: "Thrice", url: "https://thricegame.com/",
+  { id: "thrice", name: "Thrice", url: "https://thrice.geekswhodrink.com/",
     tagline: "Five trivia questions, three easier clues apiece.", category: "screen", embed: false },
   { id: "plotwords", name: "Plotwords", url: "https://plotwords.com/daily",
     tagline: "Guess the film from its plot keywords alone.", category: "screen", embed: false },
@@ -109,7 +109,7 @@ const GAMES = [
     tagline: "Movie-buff grid puzzles, plus head-to-head battles.", category: "screen", embed: false },
   { id: "cinematrix", name: "Cinematrix", url: "https://www.vulture.com/article/daily-movie-grid-trivia-game-cinematrix.html",
     tagline: "Vulture's immaculate grid of actors and categories.", category: "screen", embed: false },
-  { id: "immaculate-grid", name: "Immaculate Grid", url: "https://www.immaculategrid.com/",
+  { id: "immaculate-grid", name: "Immaculate Grid", url: "https://www.sports-reference.com/immaculate-grid/",
     tagline: "Baseball trivia in grid form. Other sports too.", category: "screen", embed: false },
   { id: "moviedle", name: "Moviedle", url: "https://histordle.com/moviedle/",
     tagline: "A whole movie compressed into one second.", category: "screen", embed: false },

@@ -11,7 +11,18 @@ A single-page, zero-dependency hub for the web's best **daily games** — words,
 - **Played marks** reset automatically at local midnight.
 - **Hide** (✕ on hover) games you'll never play; restore them from the *Back Office* drawer in the footer.
 - Games verified iframe-friendly get a **⊞ "play right here"** button that opens them in an in-page player. Everything else opens in a new tab (most big publishers — NYT, LinkedIn, Merriam-Webster — block framing).
+- **Today's Discovery** spotlights one game a day (same pick for everyone) so you keep finding games you didn't know about.
+- **Family sync**: preferences are per-browser, so the *Back Office* drawer can copy a sync link/code to text to another device, where it merges in.
+- **Installable**: on a phone, "Add to Home Screen" gives you an app icon and offline-capable shell (PWA).
 - All preferences live in this browser's `localStorage`. Nothing is sent anywhere; there are no accounts, no analytics, no cookies.
+
+## Catalog maintenance
+
+A GitHub Action ([link-health.yml](.github/workflows/link-health.yml)) checks every catalog URL each Monday: dead links, domain moves, and embed-flag drift (a framed game that starts sending `X-Frame-Options`). Problems open/update an issue labeled `link-health`. Run it on demand from the Actions tab, or locally:
+
+```sh
+node scripts/check-links.mjs report.md
+```
 
 ## Adding or editing games
 

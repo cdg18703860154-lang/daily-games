@@ -1,0 +1,44 @@
+name: Link health
+
+on:
+  schedule:
+    - cron: "0 12 * * 1"   # Mondays, noon UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Check all game links
+        id: check
+        run: |
+          count=$(node scripts/check-links.mjs report.md | tail -1)
+          echo "problems=$count" >> "$GITHUB_OUTPUT"
+          cat report.md >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Open or update the link-health issue
+        if: steps.check.outputs.problems != '0'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          gh label create link-health --description "Automated catalog link checks" --color 96322a --force
+          existing=$(gh issue list --label link-health --state open --json number --jq '.[0].number')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file report.md
+          else
+            gh issue create \
+              --title "Link health: ${{ steps.check.outputs.problems }} catalog problem(s)" \
+              --label link-health \
+              --body-file report.md
+          fi
