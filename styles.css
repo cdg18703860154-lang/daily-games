@@ -262,24 +262,9 @@ a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset:
 .card:hover .hide-btn { opacity: 1; }
 @media (hover: none) { .hide-btn { opacity: 0.55; } }
 
-/* played state: inked off */
+/* played state: crossed off the list, no verdict implied */
 .card.played { opacity: 0.72; }
 .card.played .card-name { text-decoration: line-through; text-decoration-color: var(--ink-faint); }
-.card.played::after {
-  content: "played";
-  position: absolute;
-  top: 0.45rem;
-  right: 1.6rem;
-  font-variant: small-caps;
-  letter-spacing: 0.18em;
-  font-size: 0.66rem;
-  color: var(--stamp);
-  border: 1px solid var(--stamp);
-  border-radius: 2px;
-  padding: 0 0.35rem 0.05rem;
-  transform: rotate(-6deg);
-  opacity: 0.85;
-}
 
 /* ============================ ROTATION ============================ */
 
