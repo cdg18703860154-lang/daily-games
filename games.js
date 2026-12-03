@@ -125,6 +125,8 @@ const GAMES = [
     tagline: "Find the hidden sum that equals today's number.", category: "logic", embed: true },
   { id: "murdle", name: "Murdle", url: "https://murdle.com/",
     tagline: "A daily murder mystery solved by pure logic.", category: "logic", embed: true },
+  { id: "schizle", name: "Schizle", url: "https://schizle.org/",
+    tagline: "Three case files a day. Spot the witness report that cannot be true.", category: "logic", embed: false },
   { id: "queens", name: "Queens", url: "https://www.linkedin.com/games/queens",
     tagline: "One queen per row, column, and region. None touching.", category: "logic", embed: false, badge: "LinkedIn" },
   { id: "tango", name: "Tango", url: "https://www.linkedin.com/games/tango",
